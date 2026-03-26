@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clawspot Racing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="ui-container">
+
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <h1>Clawspot Racing</h1>
+            <div class="menu-buttons">
+                <input type="text" id="player-name" placeholder="Enter your name" maxlength="15">
+                <input type="color" id="player-color" value="#ff0000">
+                <input type="text" id="room-name" placeholder="Enter room code" value="lobby1">
+                <button id="btn-join">Join Room</button>
+            </div>
+            <div id="error-message" class="hidden"></div>
+        </div>
+
+        <!-- Lobby -->
+        <div id="lobby" class="screen hidden">
+            <h2>Lobby: <span id="lobby-room-name"></span></h2>
+            <div class="lobby-content">
+                <div class="player-list">
+                    <h3>Players</h3>
+                    <ul id="players-list-ul"></ul>
+                </div>
+                <div class="track-selection">
+                    <h3>Select Track</h3>
+                    <select id="track-select">
+                        <option value="City">City</option>
+                        <option value="Desert">Desert</option>
+                        <option value="Ice">Ice</option>
+                        <option value="Space">Space</option>
+                    </select>
+                </div>
+            </div>
+            <button id="btn-start" class="hidden">Start Race</button>
+            <button id="btn-leave">Leave Lobby</button>
+        </div>
+
+        <!-- Game UI Overlay -->
+        <div id="game-ui" class="screen hidden">
+            <div class="top-hud">
+                <div class="lap-counter">Lap: <span id="current-lap">1</span>/3</div>
+                <div class="position-tracker">Pos: <span id="current-pos">1</span>/<span id="total-players">1</span></div>
+                <div class="speedometer"><span id="speed">0</span> km/h</div>
+            </div>
+            <div class="powerup-hud">
+                <div class="powerup-slot" id="current-powerup">None</div>
+            </div>
+            <div class="leaderboard hidden" id="live-leaderboard">
+                <h4>Leaderboard</h4>
+                <ul id="live-leaderboard-ul"></ul>
+            </div>
+        </div>
+
+        <!-- Post-Game Results -->
+        <div id="results-screen" class="screen hidden">
+            <h2>Race Results</h2>
+            <div class="results-list">
+                <ul id="results-list-ul"></ul>
+            </div>
+            <button id="btn-back-lobby">Back to Lobby</button>
+        </div>
+
+    </div>
+
+    <!-- Game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="audio.js"></script>
+    <script src="powerups.js"></script>
+    <script src="track.js"></script>
+    <script src="player.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
